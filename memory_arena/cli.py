@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import re
+from pathlib import Path
 
 import typer
 from rich.console import Console
@@ -82,6 +83,28 @@ def _preflight(needs_anthropic: bool = False, needs_openai: bool = False) -> Non
     if errors:
         for e in errors:
             console.print(f"[red]{e}[/red]")
+        raise typer.Exit(1)
+
+
+@app.command()
+def replay(
+    fixture: Path | None = typer.Option(None, "--fixture", help="Local version 1 fixture JSON."),
+    top_k: int = typer.Option(5, "--top-k", min=1, help="Lexical diagnostics depth."),
+) -> None:
+    """Replay dated memory evidence locally and print a JSON receipt."""
+    import json
+    import sys
+
+    from memory_arena.replay.contracts import load_fixture
+    from memory_arena.replay.runner import run_replay
+
+    try:
+        results = run_replay(load_fixture(fixture), top_k=top_k)
+    except (OSError, ValueError) as exc:
+        print(f"Replay fixture error: {exc}", file=sys.stderr)
+        raise typer.Exit(2) from exc
+    print(json.dumps(results, ensure_ascii=False, indent=2, allow_nan=False))
+    if results["matched"] != results["cases"]:
         raise typer.Exit(1)
 
 

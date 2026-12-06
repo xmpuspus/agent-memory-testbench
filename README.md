@@ -29,6 +29,13 @@ Re-record it with <code>./docs/record_demo.sh</code>. Static poster:
 > mixed source commits and mixed seed counts. It is for inspection, not a
 > checked or present ranking.
 
+## Dated memory replay
+
+Run `memory-arena replay` from this checkout to check what the agent could
+have known on a given day. The offline fixture covers 24 cases and separates
+the date asked about, the evidence cutoff, and the exact supporting turn.
+See the [dated replay guide](docs/dated-replay.md) for the commands and receipt.
+
 ## Historical bundled evidence: v0.1.8-bundled-historical
 
 The package preserves these records so users can inspect answer, retrieval,
