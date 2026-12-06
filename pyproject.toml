@@ -129,6 +129,7 @@ include = [
     "CHANGELOG.md",
     "SECURITY.md",
     "pyproject.toml",
+    "docs/dated-replay.md",
     "docs/showcase.png",
     "docs/reasoning-gap.png",
     "docs/hero.png",

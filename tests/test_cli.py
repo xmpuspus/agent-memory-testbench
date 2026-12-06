@@ -60,6 +60,7 @@ class TestRegisteredCommands:
         "ingest-sessions",
         "init-corpus",
         "recall-lab",
+        "replay",
         "report",
         "serve",
     }
