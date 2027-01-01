@@ -58,7 +58,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==8.3.4", "ruff==0.8.6", "pytest-asyncio==0.24.0"]
+dev = ["pytest==9.0.3", "ruff==0.8.6", "pytest-asyncio==0.24.0"]
 mem0 = ["mem0ai==2.0.2"]
 # mem0g pins mem0ai v1 because v2 OSS removed graph_store entirely (~4000 LOC of
 # graph driver code deleted in v2.0.0). Install separately, NOT alongside [mem0]:
